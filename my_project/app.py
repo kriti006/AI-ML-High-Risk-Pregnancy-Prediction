@@ -18,7 +18,8 @@ feature_names = joblib.load(os.path.join(BASE_DIR, "feature_names_presplit_smote
 st.set_page_config(
     page_title="MaternaCare — Pregnancy Wellness",
     page_icon="🌸",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="auto"
 )
 
 # =========================
@@ -765,7 +766,7 @@ div[data-testid="stMetric"] label, div[data-testid="stMetric"] [data-testid="stM
 .calendar-head { text-align:center; color:#829487; font-size:.7rem; font-weight:700; padding:6px 0; }
 @media(max-width:800px) {
  .block-container { padding-left:1rem !important; padding-right:1rem !important; }
- [data-testid="stSidebar"] { min-width:250px !important; max-width:250px !important; }
+ [data-testid="stSidebar"] { width:85vw !important; min-width:0 !important; max-width:320px !important; }
  .login-quote { min-height:300px; padding:28px; }
  .login-quote .quote { font-size:1.5rem; }
 }
@@ -856,27 +857,26 @@ section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="prim
     color: #213C34 !important;
     -webkit-text-fill-color: #213C34 !important;
 }
-/* Mobile + desktop sidebar launcher: Streamlit's native toggle button. */
+/* Native Streamlit sidebar menu button: visible and easy to tap. */
 header [data-testid="stSidebarCollapsedControl"],
 header [data-testid="collapsedControl"] {
     display: flex !important;
-    position: fixed !important;
-    top: 10px !important;
-    left: 10px !important;
-    z-index: 1000000 !important;
-    background: #213C34 !important;
-    border: 1px solid #527763 !important;
-    border-radius: 12px !important;
-    box-shadow: 0 3px 12px rgba(20,45,35,.22) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 1000001 !important;
 }
 header [data-testid="stSidebarCollapsedControl"] button,
 header [data-testid="collapsedControl"] button,
 header button[kind="header"] {
+    background: #213C34 !important;
     color: #FFFFFF !important;
     fill: #FFFFFF !important;
-    min-width: 42px !important;
-    min-height: 42px !important;
+    border: 1px solid #527763 !important;
+    border-radius: 12px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
     opacity: 1 !important;
+    box-shadow: 0 3px 12px rgba(20,45,35,.22) !important;
 }
 section[data-testid="stSidebar"] button[data-testid="stSidebarCollapseButton"] {
     color: #FFFFFF !important;
@@ -888,23 +888,119 @@ section[data-testid="stSidebar"] button[data-testid="stSidebarCollapseButton"] {
         visibility: visible !important;
         display: block !important;
         height: 3.5rem !important;
+        background: transparent !important;
     }
     header [data-testid="stSidebarCollapsedControl"],
     header [data-testid="collapsedControl"] {
         display: flex !important;
-        position: fixed !important;
-        top: 8px !important;
-        left: 8px !important;
-        z-index: 1000000 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
     }
     section[data-testid="stSidebar"] {
+        width: 85vw !important;
+        min-width: 0 !important;
+        max-width: 320px !important;
         z-index: 999999 !important;
+    }
+    section[data-testid="stSidebar"] > div {
+        width: 100% !important;
+    }
+    .block-container {
+        padding: 4rem 1rem 2rem !important;
+        max-width: 100% !important;
+    }
+    .hero {
+        padding: 26px 20px !important;
+        border-radius: 18px !important;
+    }
+    .hero h1 {
+        font-size: 1.7rem !important;
+    }
+    .card {
+        padding: 20px !important;
+    }
+    div[data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap !important;
     }
 }
 
 /* Divider and scrollbar */
 section[data-testid="stSidebar"] hr { border-color: #D5E3D7 !important; }
 section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .55rem !important; }
+
+/* ===== LIGHT THEME: readable wellness controls ===== */
+
+/* Stage selector and all Streamlit selectboxes */
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+div[data-testid="stMultiSelect"] div[data-baseweb="select"] > div {
+    background: #E8F1E9 !important;
+    color: #294B3F !important;
+    border: 1px solid #BFD2C2 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+div[data-testid="stSelectbox"] div[data-baseweb="select"] *,
+div[data-testid="stMultiSelect"] div[data-baseweb="select"] * {
+    color: #294B3F !important;
+    -webkit-text-fill-color: #294B3F !important;
+}
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+div[data-baseweb="menu"],
+ul[role="listbox"] {
+    background: #F8FBF7 !important;
+    border: 1px solid #D5E3D7 !important;
+}
+div[data-baseweb="popover"] [role="option"],
+div[data-baseweb="menu"] [role="option"],
+ul[role="listbox"] [role="option"] {
+    background: #F8FBF7 !important;
+    color: #294B3F !important;
+    -webkit-text-fill-color: #294B3F !important;
+}
+div[data-baseweb="popover"] [role="option"]:hover,
+div[data-baseweb="popover"] [role="option"][aria-selected="true"],
+div[data-baseweb="menu"] [role="option"]:hover,
+ul[role="listbox"] [role="option"]:hover {
+    background: #E2EEE4 !important;
+    color: #213C34 !important;
+}
+
+/* Yoga / wellness expanders */
+div[data-testid="stExpander"] {
+    background: #F8FBF7 !important;
+    border: 1px solid #D5E3D7 !important;
+    border-radius: 13px !important;
+    overflow: hidden !important;
+}
+div[data-testid="stExpander"] summary {
+    background: #EAF2EA !important;
+    color: #294B3F !important;
+}
+div[data-testid="stExpander"] summary:hover {
+    background: #DDEBDF !important;
+}
+div[data-testid="stExpander"] summary *,
+div[data-testid="stExpander"] [data-testid="stMarkdownContainer"] p,
+div[data-testid="stExpander"] [data-testid="stMarkdownContainer"] span {
+    color: #294B3F !important;
+    -webkit-text-fill-color: #294B3F !important;
+}
+div[data-testid="stExpander"] details > div {
+    background: #F8FBF7 !important;
+}
+
+/* Warning message: soft amber, not dark brown */
+div[data-testid="stAlert"] {
+    background: #FFF5DF !important;
+    border: 1px solid #E8D29A !important;
+    border-radius: 13px !important;
+}
+div[data-testid="stAlert"] * {
+    color: #604B20 !important;
+    -webkit-text-fill-color: #604B20 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -1097,6 +1193,57 @@ div[class*="st-key-theme_toggle_wrap"] div[data-testid="stButton"] > button {
 .trend-metric{background:linear-gradient(145deg,#292236,#241E30)!important;border-color:#3A304B!important}
 .trend-metric-label,.trend-metric-value small,.trend-metric-date{color:#B8ACC8!important}
 .trend-metric-value{color:#F0EAF8!important}.trend-note{border-color:#3A304B!important;color:#B8ACC8!important}
+
+
+/* Dark-mode equivalents for the selectbox, expanders and warning panel */
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+div[data-testid="stMultiSelect"] div[data-baseweb="select"] > div {
+    background: #2B3A32 !important;
+    color: #E8F1E9 !important;
+    border-color: #526B5A !important;
+}
+div[data-testid="stSelectbox"] div[data-baseweb="select"] *,
+div[data-testid="stMultiSelect"] div[data-baseweb="select"] * {
+    color: #E8F1E9 !important;
+    -webkit-text-fill-color: #E8F1E9 !important;
+}
+div[data-baseweb="popover"], div[data-baseweb="menu"], ul[role="listbox"],
+div[data-baseweb="popover"] [role="option"],
+div[data-baseweb="menu"] [role="option"],
+ul[role="listbox"] [role="option"] {
+    background: #26352D !important;
+    color: #E8F1E9 !important;
+    -webkit-text-fill-color: #E8F1E9 !important;
+}
+div[data-baseweb="popover"] [role="option"]:hover,
+div[data-baseweb="popover"] [role="option"][aria-selected="true"],
+div[data-baseweb="menu"] [role="option"]:hover,
+ul[role="listbox"] [role="option"]:hover {
+    background: #3A5143 !important;
+}
+div[data-testid="stExpander"] {
+    background: #26352D !important;
+    border-color: #405748 !important;
+}
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] details > div {
+    background: #2D4035 !important;
+    color: #E8F1E9 !important;
+}
+div[data-testid="stExpander"] summary *,
+div[data-testid="stExpander"] [data-testid="stMarkdownContainer"] p,
+div[data-testid="stExpander"] [data-testid="stMarkdownContainer"] span {
+    color: #E8F1E9 !important;
+    -webkit-text-fill-color: #E8F1E9 !important;
+}
+div[data-testid="stAlert"] {
+    background: #40351F !important;
+    border-color: #806A37 !important;
+}
+div[data-testid="stAlert"] * {
+    color: #F4DDA6 !important;
+    -webkit-text-fill-color: #F4DDA6 !important;
+}
 
 </style>
 """
