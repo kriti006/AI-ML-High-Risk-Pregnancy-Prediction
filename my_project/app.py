@@ -48,9 +48,25 @@ body,
 }
 
 #MainMenu,
-footer,
-header {
+footer {
     visibility: hidden;
+}
+/* Keep Streamlit's native sidebar toggle visible on desktop and phones. */
+header, header[data-testid="stHeader"] {
+    visibility: visible !important;
+    display: block !important;
+    background: transparent !important;
+    height: 3.25rem !important;
+}
+header [data-testid="stToolbar"] {
+    visibility: hidden !important;
+}
+header [data-testid="stSidebarCollapsedControl"],
+header [data-testid="collapsedControl"],
+header button[kind="header"],
+section[data-testid="stSidebar"] button[data-testid="stSidebarCollapseButton"] {
+    visibility: visible !important;
+    opacity: 1 !important;
 }
 
 
@@ -840,6 +856,52 @@ section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="prim
     color: #213C34 !important;
     -webkit-text-fill-color: #213C34 !important;
 }
+/* Mobile + desktop sidebar launcher: Streamlit's native toggle button. */
+header [data-testid="stSidebarCollapsedControl"],
+header [data-testid="collapsedControl"] {
+    display: flex !important;
+    position: fixed !important;
+    top: 10px !important;
+    left: 10px !important;
+    z-index: 1000000 !important;
+    background: #213C34 !important;
+    border: 1px solid #527763 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 12px rgba(20,45,35,.22) !important;
+}
+header [data-testid="stSidebarCollapsedControl"] button,
+header [data-testid="collapsedControl"] button,
+header button[kind="header"] {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    opacity: 1 !important;
+}
+section[data-testid="stSidebar"] button[data-testid="stSidebarCollapseButton"] {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    opacity: 1 !important;
+}
+@media(max-width: 800px) {
+    header, header[data-testid="stHeader"] {
+        visibility: visible !important;
+        display: block !important;
+        height: 3.5rem !important;
+    }
+    header [data-testid="stSidebarCollapsedControl"],
+    header [data-testid="collapsedControl"] {
+        display: flex !important;
+        position: fixed !important;
+        top: 8px !important;
+        left: 8px !important;
+        z-index: 1000000 !important;
+    }
+    section[data-testid="stSidebar"] {
+        z-index: 999999 !important;
+    }
+}
+
 /* Divider and scrollbar */
 section[data-testid="stSidebar"] hr { border-color: #D5E3D7 !important; }
 section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .55rem !important; }
