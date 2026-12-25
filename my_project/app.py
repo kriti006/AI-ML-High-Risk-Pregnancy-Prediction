@@ -6,6 +6,7 @@ import sqlite3
 import hashlib
 import os
 import datetime
+import calendar
 from catboost import CatBoostClassifier
 
 
@@ -15,7 +16,7 @@ model = joblib.load(os.path.join(BASE_DIR, "voting_model_presplit_smote.pkl"))
 feature_names = joblib.load(os.path.join(BASE_DIR, "feature_names_presplit_smote.pkl"))
 
 st.set_page_config(
-    page_title="MaternaCare — Pregnancy Risk Predictor",
+    page_title="MaternaCare — Pregnancy Wellness",
     page_icon="🌸",
     layout="wide"
 )
@@ -625,6 +626,223 @@ div[class*="st-key-theme_toggle_wrap"] div[data-testid="stButton"] > button:hove
     transform: translateY(-2px) !important;
     box-shadow: 0 6px 16px rgba(100, 80, 140, 0.22) !important;
 }
+
+/* Refined MaternaCare dashboard */
+.block-container{max-width:1440px;padding-top:1.8rem;padding-bottom:3rem}
+.hero{box-shadow:0 14px 38px rgba(75,52,110,.10)}
+.card,.stat-card,.feature-pill,.param-icon-btn{box-shadow:0 8px 26px rgba(75,52,110,.07)}
+div[data-testid="stVerticalBlockBorderWrapper"]{border-radius:19px!important;overflow:hidden;box-shadow:0 9px 28px rgba(65,45,95,.07)!important}
+.trend-intro{margin:8px 0 22px}.trend-kicker{font-size:.65rem;font-weight:700;letter-spacing:2px;color:#A18DBB;margin-bottom:6px}
+.trend-title,.trend-section-title{font-family:'Playfair Display',serif;color:#3D2C5E;font-size:1.55rem;font-weight:600}
+.trend-sub,.trend-count{color:#887B9B;font-size:.86rem}.trend-count{text-align:right;padding-top:27px}
+.trend-metric{background:linear-gradient(145deg,#fff,#F8F4FC);border:1px solid #EEE7F4;border-top:3px solid var(--accent);border-radius:17px;padding:16px;min-height:110px;box-shadow:0 7px 22px rgba(75,52,110,.055);margin-bottom:12px}
+.trend-metric-label{font-size:.75rem;color:#887B9B;font-weight:600}.trend-metric-value{font:600 1.8rem 'Playfair Display',serif;color:#3D2C5E;margin-top:8px}
+.trend-metric-value small{font:500 .68rem 'DM Sans',sans-serif;color:#9B8EAA;margin-left:5px}.trend-slash{color:#B5A7C5;padding:0 4px}
+.trend-metric-date{font-size:.67rem;color:#A99BB8}.trend-section-title{font-size:1.3rem;margin:22px 0 2px}
+.trend-chart-title{font:600 1.08rem 'Playfair Display',serif;color:#3D2C5E;margin-bottom:3px}
+.trend-note{font-size:.68rem;color:#9588A5;border-top:1px solid #F0EAF5;padding:8px 4px 2px}
+div[data-testid="stSelectbox"]{max-width:230px}
+@media(max-width:700px){.block-container{padding-left:1rem;padding-right:1rem}.trend-title{font-size:1.3rem}.trend-metric{padding:12px;min-height:98px}.trend-metric-value{font-size:1.4rem}.trend-count{text-align:left;padding-top:0}}
+
+
+.login-quote {
+    min-height: 520px; padding: 48px 42px; border-radius: 24px;
+    background: linear-gradient(145deg,#F8E5E9 0%,#EEE8F8 58%,#E5F1EA 100%);
+    border: 1px solid #E7DDEB; display:flex; flex-direction:column; justify-content:center;
+}
+.login-quote .quote-mark {font-family:'Playfair Display',serif;font-size:5rem;line-height:.7;color:#B58CBF;}
+.login-quote .quote {font-family:'Playfair Display',serif;font-size:2.05rem;line-height:1.38;color:#49365E;margin:22px 0;}
+.login-quote .quote-sub {color:#786A86;font-size:.98rem;line-height:1.75;}
+.login-panel {background:rgba(255,255,255,.82);border:1px solid #EAE2F0;border-radius:22px;padding:28px 30px;box-shadow:0 8px 30px rgba(83,61,110,.07);}
+.wellness-card {background:#FFFFFF;border:1px solid #EAE2F0;border-radius:16px;padding:18px 20px;min-height:150px;box-shadow:0 3px 16px rgba(83,61,110,.05);}
+.wellness-icon {font-size:1.8rem;}
+
+/* ===== MaternaCare refresh: sage, ivory & rose ===== */
+:root { color-scheme: light; }
+html, body, .stApp { color-scheme: light !important; }
+.stApp { background: linear-gradient(145deg,#F7F8F3 0%,#F2F5EF 52%,#F8F1EF 100%) !important; }
+.block-container { max-width: 1500px !important; padding: 1.35rem 2.2rem 3rem !important; }
+.hero {
+  background: linear-gradient(120deg,#E5EFE7 0%,#F3EEE7 54%,#F4E7E5 100%) !important;
+  border:1px solid #DCE7DC !important; border-radius:24px !important;
+  box-shadow:0 12px 32px rgba(48,83,67,.08) !important;
+}
+.hero h1,.trend-title,.trend-section-title,.trend-chart-title { color:#24483D !important; }
+.hero p { color:#60776B !important; }
+.hero-badge { color:#45695A !important; background:#FFFFFFC9 !important; border-color:#D7E4D8 !important; }
+.card,.stat-card,.feature-pill,.wellness-card,.login-panel,.param-icon-btn,
+div[data-testid="stVerticalBlockBorderWrapper"] {
+  background:#FFFFFF !important; border:1px solid #E4EBE3 !important;
+  border-radius:18px !important; box-shadow:0 8px 24px rgba(40,72,57,.055) !important;
+}
+div[data-testid="stButton"] > button,
+div[data-testid="stFormSubmitButton"] > button {
+  background:linear-gradient(110deg,#527D69,#73977E) !important;
+  color:#FFFFFF !important; border:0 !important; border-radius:12px !important;
+  font-weight:600 !important; min-height:2.7rem !important;
+  box-shadow:0 5px 14px rgba(68,111,87,.18) !important;
+}
+div[data-testid="stButton"] > button:hover,
+div[data-testid="stFormSubmitButton"] > button:hover {
+  background:linear-gradient(110deg,#416B58,#62866D) !important;
+  transform:translateY(-1px) !important;
+}
+div[data-testid="stTextInput"] input,
+div[data-testid="stNumberInput"] input,
+div[data-testid="stDateInput"] input,
+div[data-testid="stTimeInput"] input,
+div[data-testid="stTextArea"] textarea,
+div[data-baseweb="select"] > div {
+  background:#F7FAF6 !important; color:#29483D !important;
+  border:1px solid #D5E2D6 !important; border-radius:10px !important;
+  color-scheme:light !important;
+}
+div[data-testid="stTextInput"] label,
+div[data-testid="stNumberInput"] label,
+div[data-testid="stDateInput"] label,
+div[data-testid="stTimeInput"] label,
+div[data-testid="stTextArea"] label,
+div[data-testid="stSelectbox"] label {
+  color:#496557 !important; font-weight:600 !important;
+}
+section[data-testid="stSidebar"] {
+  background:linear-gradient(180deg,#213C34 0%,#29483D 100%) !important;
+  min-width:285px !important; max-width:285px !important;
+}
+section[data-testid="stSidebar"] > div { width:285px !important; }
+[data-testid="stSidebar"] * { color:#F2F6F0 !important; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color:#DCE9DF !important; }
+[data-testid="stSidebar"] div[data-testid="stButton"] > button {
+  background:rgba(255,255,255,.085) !important; color:#F5F8F3 !important;
+  border:1px solid rgba(255,255,255,.09) !important; border-radius:11px !important;
+  box-shadow:none !important; text-align:left !important; padding:11px 14px !important;
+}
+[data-testid="stSidebar"] div[data-testid="stButton"] > button:hover {
+  background:rgba(255,255,255,.18) !important;
+}
+[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="primary"] {
+  background:#DCEADF !important; color:#24483D !important;
+}
+.login-quote {
+  background:linear-gradient(145deg,#E3EEE5,#F0EDE4 58%,#F3E4E2) !important;
+  border-color:#DCE7DC !important;
+}
+.login-quote .quote { color:#294B3F !important; }
+.login-quote .quote-sub { color:#61786C !important; }
+.login-panel { padding:32px !important; }
+.small-muted { color:#7A8C80 !important; }
+.footer { color:#819187 !important; border-color:#E2EAE1 !important; }
+div[data-testid="stExpander"] { background:#FFFFFF !important; border:1px solid #E3EBE2 !important; border-radius:14px !important; }
+div[data-testid="stExpander"] summary, div[data-testid="stExpander"] p { color:#29483D !important; }
+div[data-testid="stAlert"] { border-radius:13px !important; }
+div[data-testid="stMetric"] { background:#F7FAF6; border:1px solid #E1EAE0; border-radius:14px; padding:14px; }
+div[data-testid="stMetric"] label, div[data-testid="stMetric"] [data-testid="stMetricValue"] { color:#29483D !important; }
+.back-row { margin:0 0 14px 0; }
+.section-kicker { color:#789080; font-size:.72rem; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; }
+.event-card { background:#FFFFFF; border:1px solid #E3EBE2; border-left:4px solid #73977E; border-radius:14px; padding:14px 18px; margin:8px 0; }
+.event-date { color:#668171; font-size:.82rem; font-weight:600; }
+.calendar-wrap { background:#FFFFFF; border:1px solid #E3EBE2; border-radius:18px; padding:18px; box-shadow:0 8px 24px rgba(40,72,57,.045); }
+.calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:7px; }
+.calendar-day { text-align:center; padding:10px 3px; border-radius:10px; background:#F7FAF6; color:#355647; min-height:54px; font-size:.88rem; }
+.calendar-day.today { background:#E1EEE3; outline:2px solid #73977E; font-weight:700; }
+.calendar-day.has-event { background:#F7E9E6; color:#8B554B; font-weight:700; }
+.calendar-head { text-align:center; color:#829487; font-size:.7rem; font-weight:700; padding:6px 0; }
+@media(max-width:800px) {
+ .block-container { padding-left:1rem !important; padding-right:1rem !important; }
+ [data-testid="stSidebar"] { min-width:250px !important; max-width:250px !important; }
+ .login-quote { min-height:300px; padding:28px; }
+ .login-quote .quote { font-size:1.5rem; }
+}
+
+
+/* FINAL SIDEBAR READABILITY FIX
+   Use a light sage sidebar with dark typography so headings, welcome text,
+   and helper text remain readable across Streamlit DOM versions. */
+section[data-testid="stSidebar"],
+section[data-testid="stSidebar"] > div,
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"],
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"],
+[data-testid="stSidebarContent"] {
+    background: #F1F6F0 !important;
+    color: #24483D !important;
+}
+section[data-testid="stSidebar"] {
+    border-right: 1px solid #D5E3D7 !important;
+}
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] span,
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] span,
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] strong {
+    color: #294B3F !important;
+    -webkit-text-fill-color: #294B3F !important;
+    opacity: 1 !important;
+}
+/* Sidebar brand */
+section[data-testid="stSidebar"] h1 {
+    font-size: 1.45rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -.4px !important;
+}
+/* Welcome and small supporting line */
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #587465 !important;
+    -webkit-text-fill-color: #587465 !important;
+    font-size: .82rem !important;
+    font-weight: 600 !important;
+}
+/* Group labels such as HOME / HEALTH MANAGEMENT */
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #648171 !important;
+    -webkit-text-fill-color: #648171 !important;
+    font-size: .70rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.25px !important;
+    text-transform: uppercase !important;
+}
+/* Navigation buttons */
+section[data-testid="stSidebar"] div[data-testid="stButton"] > button {
+    background: #365B4A !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid #527763 !important;
+    border-radius: 12px !important;
+    min-height: 44px !important;
+    opacity: 1 !important;
+    box-shadow: 0 3px 10px rgba(35,72,55,.12) !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stButton"] > button p,
+section[data-testid="stSidebar"] div[data-testid="stButton"] > button span,
+section[data-testid="stSidebar"] div[data-testid="stButton"] > button div {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+    font-weight: 650 !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stButton"] > button:hover {
+    background: #47745D !important;
+    border-color: #A9C5AE !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="primary"] {
+    background: #DCEADF !important;
+    color: #213C34 !important;
+    -webkit-text-fill-color: #213C34 !important;
+    border: 1px solid #C6DCCB !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="primary"] p,
+section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="primary"] span,
+section[data-testid="stSidebar"] div[data-testid="stButton"] > button[kind="primary"] div {
+    color: #213C34 !important;
+    -webkit-text-fill-color: #213C34 !important;
+}
+/* Divider and scrollbar */
+section[data-testid="stSidebar"] hr { border-color: #D5E3D7 !important; }
+section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .55rem !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -811,6 +1029,13 @@ div[class*="st-key-theme_toggle_wrap"] div[data-testid="stButton"] > button {
     border-color: #352C45 !important;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4) !important;
 }
+
+.trend-title,.trend-section-title,.trend-chart-title{color:#F0EAF8!important}
+.trend-sub,.trend-count{color:#B8ACC8!important}
+.trend-metric{background:linear-gradient(145deg,#292236,#241E30)!important;border-color:#3A304B!important}
+.trend-metric-label,.trend-metric-value small,.trend-metric-date{color:#B8ACC8!important}
+.trend-metric-value{color:#F0EAF8!important}.trend-note{border-color:#3A304B!important;color:#B8ACC8!important}
+
 </style>
 """
 
@@ -867,6 +1092,22 @@ def init_db():
         {cols_sql},
         risk_level TEXT,
         probability REAL
+    )""")
+    c.execute("""CREATE TABLE IF NOT EXISTS pregnancy_profiles (
+        username TEXT PRIMARY KEY, pregnancy_week INTEGER, due_date TEXT,
+        language TEXT DEFAULT 'English'
+    )""")
+    c.execute("""CREATE TABLE IF NOT EXISTS appointments (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT, title TEXT,
+        appointment_date TEXT, appointment_time TEXT, notes TEXT
+    )""")
+    c.execute("""CREATE TABLE IF NOT EXISTS reminders (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT, title TEXT,
+        reminder_date TEXT, reminder_time TEXT, notes TEXT
+    )""")
+    c.execute("""CREATE TABLE IF NOT EXISTS wellness_logs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT, activity TEXT,
+        activity_date TEXT
     )""")
     conn.commit()
     conn.close()
@@ -1125,89 +1366,131 @@ CHART_LINE_COLORS = ["#7C5CBF", "#5A8ABF", "#E8923A", "#1E7A48"]
 CHART_LINE_COLORS_DARK = ["#B79CE8", "#8AB6E8", "#F0B270", "#5FCB90"]
 
 
+
+
 def render_vitals_charts(hist_df, theme="light"):
-    """Render a small multi-line chart for each vital / group using the check-up history."""
+    """Interactive health-history dashboard using only saved check-up data."""
     import plotly.graph_objects as go
 
-    is_dark = theme == "dark"
-    plot_bg = "#241E30" if is_dark else "#FFFFFF"
-    text_color = "#EDE7F5" if is_dark else "#3D2C5E"
-    grid_color = "#3A3350" if is_dark else "#E5DEF0"
-    axis_line_color = "#4A3D63" if is_dark else "#C9B8E0"
-    title_color = "#F0E6FA" if is_dark else "#3D2C5E"
-    line_colors = CHART_LINE_COLORS_DARK if is_dark else CHART_LINE_COLORS
+    dark = theme == "dark"
+    colors = {
+        "text": "#F0EAF8" if dark else "#3D2C5E",
+        "muted": "#B8ACC8" if dark else "#887B9B",
+        "grid": "rgba(190,170,220,.16)" if dark else "rgba(110,85,145,.13)",
+        "card": "#241E30" if dark else "#FFFFFF",
+        "purple": "#B99AF2" if dark else "#8060C5",
+        "blue": "#7CC8E8" if dark else "#4C9DBD",
+        "pink": "#F19BB8" if dark else "#D86E98",
+        "teal": "#72D4BD" if dark else "#319D8A",
+        "orange": "#F2B36F" if dark else "#D68B3F",
+        "green": "#7AD5A0" if dark else "#3B9B70",
+    }
+    df = hist_df.copy()
+    df["created_at"] = pd.to_datetime(df["created_at"], errors="coerce")
+    df = df.dropna(subset=["created_at"]).sort_values("created_at")
+    if df.empty:
+        st.info("No dated check-ups available.")
+        return
 
-    plot_df = hist_df.copy()
-    plot_df["created_at"] = pd.to_datetime(plot_df["created_at"])
-    plot_df = plot_df.sort_values("created_at")
-    x_labels = plot_df["created_at"].dt.strftime('%d %b')
+    st.markdown(f'<div class="trend-intro"><div class="trend-kicker">YOUR HEALTH JOURNEY</div>'
+                f'<div class="trend-title">{HISTORY_CHARTS_TITLE}</div>'
+                f'<div class="trend-sub">{HISTORY_CHARTS_SUB}</div></div>', unsafe_allow_html=True)
+    a, b = st.columns([1, 3])
+    with a:
+        period = st.selectbox("Time range", ["All check-ups", "30 days", "90 days", "6 months"], key="vitals_period")
+    if period != "All check-ups":
+        days = {"30 days": 30, "90 days": 90, "6 months": 180}[period]
+        df = df[df["created_at"] >= pd.Timestamp.now() - pd.Timedelta(days=days)]
+    with b:
+        st.markdown(f'<div class="trend-count">{len(df)} recorded check-up(s)</div>', unsafe_allow_html=True)
+    if df.empty:
+        st.info("No readings in this range. Select a longer time range.")
+        return
 
-    st.markdown(f'<p class="section-label">{HISTORY_CHARTS_TITLE}</p>', unsafe_allow_html=True)
-    st.markdown(f'<p style="color:#7A6E8A;font-size:0.88rem;margin-top:-8px;margin-bottom:16px;">{HISTORY_CHARTS_SUB}</p>', unsafe_allow_html=True)
+    # Latest snapshot uses the most recent actual database row.
+    overview = [
+        ("Blood Pressure", ["systolic_bp_mmHg", "diastolic_bp_mmHg"], "mmHg", colors["purple"]),
+        ("Blood Sugar", ["random_blood_sugar_mg_dL"], "mg/dL", colors["orange"]),
+        ("Hemoglobin", ["hemoglobin_g_dL"], "g/dL", colors["pink"]),
+        ("SpO₂", ["spo2_percent"], "%", colors["teal"]),
+    ]
+    latest = df.iloc[-1]
+    st.markdown('<div class="trend-kicker">LATEST CHECK-UP</div>', unsafe_allow_html=True)
+    metric_cols = st.columns(4)
+    for box, (label, fields, unit, accent) in zip(metric_cols, overview):
+        vals = [latest.get(f) for f in fields if f in df.columns and pd.notna(latest.get(f))]
+        val = (f"{float(vals[0]):.0f}<span class='trend-slash'>/</span>{float(vals[1]):.0f}"
+               if len(vals) == 2 else f"{float(vals[0]):g}" if vals else "—")
+        box.markdown(f'<div class="trend-metric" style="--accent:{accent}"><div class="trend-metric-label">{label}</div>'
+                     f'<div class="trend-metric-value">{val}<small>{unit}</small></div>'
+                     f'<div class="trend-metric-date">{latest["created_at"].strftime("%d %b %Y")}</div></div>',
+                     unsafe_allow_html=True)
 
-    n_cols = 2
-    chart_cols = st.columns(n_cols)
-    col_idx = 0
-
-    for title, cols, unit in HISTORY_CHART_GROUPS:
-        cols = [c for c in cols if c in plot_df.columns]
-        if not cols:
+    st.markdown('<div class="trend-section-title">Explore your vital trends</div>', unsafe_allow_html=True)
+    st.caption("Hover over a point to inspect its exact value and check-up date.")
+    specs = [
+        ("Blood Pressure", ["systolic_bp_mmHg", "diastolic_bp_mmHg"], "mmHg",
+         [("Systolic BP", colors["purple"]), ("Diastolic BP", colors["blue"])]),
+        ("Blood Sugar", ["random_blood_sugar_mg_dL"], "mg/dL", [("Blood Sugar", colors["orange"])]),
+        ("HbA1c", ["hba1c_percent"], "%", [("HbA1c", colors["pink"])]),
+        ("Hemoglobin", ["hemoglobin_g_dL"], "g/dL", [("Hemoglobin", colors["teal"])]),
+        ("BMI", ["bmi"], "", [("BMI", colors["purple"])]),
+        ("SpO₂", ["spo2_percent"], "%", [("SpO₂", colors["blue"])]),
+        ("Heart Rate", ["heart_rate_bpm"], "bpm", [("Heart Rate", colors["pink"])]),
+        ("Body Temperature", ["body_temperature_F"], "°F", [("Temperature", colors["orange"])]),
+        ("Respiratory Rate", ["respiratory_rate_bpm"], "breaths/min", [("Respiratory Rate", colors["green"])]),
+        ("Symptoms Score", ["symptoms_score_0_10"], "/10", [("Symptoms Score", colors["pink"])]),
+        ("Edema Severity", ["edema_severity"], "", [("Edema Severity", colors["orange"])]),
+    ]
+    left, right = st.columns(2)
+    for i, (title, fields, unit, series) in enumerate(specs):
+        fields = [f for f in fields if f in df.columns]
+        if not fields:
             continue
-
         fig = go.Figure()
-        for i, col in enumerate(cols):
-            series = plot_df[col]
-            if series.dropna().empty:
+        n_points = 0
+        for field, (label, color) in zip(fields, series):
+            d = df[["created_at", field]].copy()
+            d[field] = pd.to_numeric(d[field], errors="coerce")
+            d = d.dropna(subset=[field])
+            if d.empty:
                 continue
-            label = sfl(RAW_COL_TO_FL_KEY[col]) if col in RAW_COL_TO_FL_KEY else "Risk Probability"
+            n_points = max(n_points, len(d))
             fig.add_trace(go.Scatter(
-                x=x_labels,
-                y=series,
-                mode="lines+markers",
-                name=label,
-                line=dict(color=line_colors[i % len(line_colors)], width=3),
-                marker=dict(size=7),
+                x=d["created_at"], y=d[field], name=label,
+                mode="lines+markers" if len(d) > 1 else "markers",
+                line=dict(color=color, width=3, shape="spline", smoothing=.7),
+                marker=dict(size=10 if len(d) == 1 else 7, color=color,
+                            line=dict(width=2, color=colors["card"])),
+                fill="tozeroy" if len(fields) == 1 and len(d) > 1 else None,
+                fillcolor="rgba(128,96,197,.10)" if len(fields) == 1 and len(d) > 1 else None,
+                hovertemplate=f"<b>{label}</b><br>%{{x|%d %b %Y}}<br>%{{y:.2f}} {unit}<extra></extra>"
             ))
-
         if not fig.data:
             continue
-
-        y_title = f"{title} ({unit})" if unit else title
-        has_legend = len(cols) > 1
         fig.update_layout(
-            title=dict(
-                text=title,
-                font=dict(family="Playfair Display, serif", size=16, color=title_color),
-                x=0, xanchor="left",
-            ),
-            # Extra top margin when a legend is shown, so it sits on its
-            # own row under the title instead of overlapping it.
-            margin=dict(l=10, r=10, t=70 if has_legend else 40, b=10),
-            height=280 if has_legend else 260,
-            plot_bgcolor=plot_bg,
-            paper_bgcolor=plot_bg,
-            font=dict(family="DM Sans, sans-serif", color=text_color, size=12),
-            yaxis=dict(title=dict(text=y_title, font=dict(color=text_color, size=12))),
-            xaxis_title=None,
-            legend=dict(
-                orientation="h",
-                yanchor="top", y=1.18,
-                xanchor="left", x=0,
-                font=dict(color=text_color, size=11),
-            ) if has_legend else dict(visible=False),
-            hovermode="x unified",
+            height=280, margin=dict(l=8, r=10, t=12, b=32),
+            paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(family="DM Sans, sans-serif", color=colors["muted"], size=11),
+            showlegend=len(fields) > 1, hovermode="x unified",
+            legend=dict(orientation="h", y=1.08, x=0, font=dict(size=10, color=colors["muted"])),
+            hoverlabel=dict(bgcolor=colors["card"], bordercolor=colors["grid"],
+                            font=dict(color=colors["text"]))
         )
-        fig.update_xaxes(showgrid=False, color=text_color, linecolor=axis_line_color, tickfont=dict(color=text_color))
-        fig.update_yaxes(showgrid=True, gridcolor=grid_color, color=text_color, linecolor=axis_line_color, tickfont=dict(color=text_color))
-
-        # Use a real bordered container (not a raw markdown <div>) so the
-        # chart actually renders *inside* the white card instead of
-        # floating on top of the page's pastel gradient background.
-        with chart_cols[col_idx % n_cols]:
+        fig.update_xaxes(showgrid=False, color=colors["muted"], tickformat="%d %b",
+                         linecolor=colors["grid"], zeroline=False)
+        fig.update_yaxes(showgrid=True, gridcolor=colors["grid"], color=colors["muted"],
+                         title_text=unit or None, zeroline=False)
+        with (left if i % 2 == 0 else right):
             with st.container(border=True):
-                st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
-
-        col_idx += 1
+                st.markdown(f'<div class="trend-kicker">HEALTH INDICATOR</div>'
+                            f'<div class="trend-chart-title">{title}</div>', unsafe_allow_html=True)
+                st.plotly_chart(fig, use_container_width=True,
+                                config={"displayModeBar": False, "responsive": True},
+                                key=f"vital_chart_{i}")
+                note = ("One saved reading. Add another check-up to reveal a trend."
+                        if n_points == 1 else f"{n_points} recorded observations · actual saved data")
+                st.markdown(f'<div class="trend-note">{note}</div>', unsafe_allow_html=True)
 
 
 def do_logout():
@@ -1289,42 +1572,38 @@ if "view" not in st.session_state:
 render_theme_toggle()
 
 # =========================
-# STEP 1 — LOGIN / SIGN UP PAGE
+# LOGIN + MAIN NAVIGATION
 # =========================
 if not st.session_state.logged_in:
-
-    st.markdown(f"""
-    <div class="hero" style="text-align:center; padding: 64px 48px;">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-        <div class="hero-badge">{BADGE}</div>
-        <h1 style="font-size:3rem;">{APP_TITLE}</h1>
-        <p style="font-size:1.1rem; max-width:640px; margin:0 auto;">
-            {TAGLINE}
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.markdown(f"""
-    <div class="feature-strip">
-        <div class="feature-pill"><span class="emoji">⚡</span><span class="label">{FEAT_INSTANT}</span></div>
-        <div class="feature-pill"><span class="emoji">🩺</span><span class="label">{FEAT_DOCTOR}</span></div>
-        <div class="feature-pill"><span class="emoji">🔒</span><span class="label">{FEAT_PRIVATE}</span></div>
-        <div class="feature-pill"><span class="emoji">🧠</span><span class="label">{FEAT_EXPLAIN}</span></div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    l1, l2, l3 = st.columns([1, 1.2, 1])
-    with l2:
+    st.markdown("<div style='height:2vh'></div>", unsafe_allow_html=True)
+    quote_col, login_col = st.columns([1.08, 0.92], gap="large")
+    with quote_col:
+        st.markdown("""
+        <div class="login-quote">
+          <span class="hero-badge">🌸 MATERNACARE · CARE THROUGH EVERY MILESTONE</span>
+          <div class="quote-mark">“</div>
+          <div class="quote">A beautiful journey begins with care, confidence, and a little love every day.</div>
+          <div class="quote-sub">Pregnancy is a journey of many little moments. MaternaCare brings your health check-ups, wellness routines and helpful guidance together in one thoughtful space.</div>
+          <div style="margin-top:32px"><span class="hero-badge">♡ Monitor · Nurture · Celebrate</span></div>
+        </div>
+        """, unsafe_allow_html=True)
+    with login_col:
+        st.markdown("<div style='height:28px'></div>", unsafe_allow_html=True)
+        st.markdown("""
+        <div class="hero" style="padding:25px 28px;margin-bottom:18px">
+          <div class="hero-badge">YOUR PREGNANCY COMPANION</div>
+          <h1>MaternaCare 🌷</h1>
+          <p>A little care for you and your growing family.</p>
+        </div>
+        """, unsafe_allow_html=True)
         tab_login, tab_signup = st.tabs([LOGIN_TAB, SIGNUP_TAB])
-
         with tab_login:
-            st.markdown(f'<div class="card"><p class="card-title">{LOGIN_TITLE}</p>', unsafe_allow_html=True)
+            st.markdown('<div class="login-panel">', unsafe_allow_html=True)
+            st.markdown("### Welcome back")
             login_username = st.text_input(USERNAME_LABEL, key="login_username")
             login_password = st.text_input(PASSWORD_LABEL, type="password", key="login_password")
-            if st.button(LOGIN_BTN, key="login_button"):
-                if login_username.strip() == "" or login_password == "":
+            if st.button(LOGIN_BTN, key="login_button", use_container_width=True):
+                if not login_username.strip() or not login_password:
                     st.warning(SIGNUP_MISSING)
                 else:
                     full_name = authenticate(login_username.strip(), login_password)
@@ -1332,235 +1611,457 @@ if not st.session_state.logged_in:
                         st.session_state.logged_in = True
                         st.session_state.username = login_username.strip()
                         st.session_state.user_name = full_name
-                        st.session_state.view = "welcome"
+                        st.session_state.view = "Dashboard"
                         st.session_state.started = False
                         st.rerun()
                     else:
                         st.error(LOGIN_ERROR)
             st.markdown('</div>', unsafe_allow_html=True)
-
         with tab_signup:
-            st.markdown(f'<div class="card"><p class="card-title">{SIGNUP_TITLE}</p>', unsafe_allow_html=True)
+            st.markdown('<div class="login-panel">', unsafe_allow_html=True)
+            st.markdown("### Create your MaternaCare account")
             signup_name = st.text_input(FULL_NAME_LABEL, key="signup_name")
             signup_username = st.text_input(USERNAME_LABEL, key="signup_username")
             signup_password = st.text_input(PASSWORD_LABEL, type="password", key="signup_password")
-            if st.button(SIGNUP_BTN, key="signup_button"):
+            confirm_password = st.text_input("Confirm password", type="password", key="signup_confirm")
+            if st.button(SIGNUP_BTN, key="signup_button", use_container_width=True):
                 if not signup_name.strip() or not signup_username.strip() or not signup_password:
                     st.warning(SIGNUP_MISSING)
+                elif len(signup_password) < 8:
+                    st.warning("Please use a password with at least 8 characters.")
+                elif signup_password != confirm_password:
+                    st.error("Passwords do not match.")
                 elif username_exists(signup_username.strip()):
                     st.error(SIGNUP_USERNAME_TAKEN)
                 else:
                     create_user(signup_username.strip(), signup_name.strip(), signup_password)
                     st.success(SIGNUP_SUCCESS)
             st.markdown('</div>', unsafe_allow_html=True)
-
-    st.markdown(f"""
-    <div class="footer" style="margin-top:48px;">
-        {FOOTER}
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.stop()
-
-# ==============================
-# STEP 2 — WELCOME PAGE
-# ==============================
-if st.session_state.view == "welcome" and not st.session_state.started:
-
-    top_l, top_r = st.columns([6, 1])
-    with top_r:
-        if st.button(LOGOUT, key="logout_btn_welcome"):
-            do_logout()
-            st.rerun()
-
-    st.markdown(f"""
-    <div class="hero" style="text-align:center; padding: 56px 48px;">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-        <div class="hero-badge">{PERSONALIZED}</div>
-        <h1 style="font-size:2.6rem;">{welcome_msg(st.session_state.user_name)}</h1>
-        <p style="font-size:1.05rem; max-width:640px; margin:0 auto;">
-            {WELCOME_SUB}
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    s1, s2 = st.columns(2)
-    with s1:
-        st.markdown(f'<div class="stat-card"><div class="num">{STAT_TIME}</div><div class="lbl">{STAT_TIME_LBL}</div></div>', unsafe_allow_html=True)
-    with s2:
-        st.markdown(f'<div class="stat-card"><div class="num">{STAT_SIGNALS}</div><div class="lbl">{STAT_SIGNALS_LBL}</div></div>', unsafe_allow_html=True)
-
-    st.markdown("<br>", unsafe_allow_html=True)
-
-    i1, i2, i3 = st.columns([1, 1, 1])
-    with i2:
-        st.markdown(f"""
-        <div class="param-icon-btn">
-            <span class="emoji">🩺</span>
-            <h3>{START_CARD_TITLE}</h3>
-            <p>{START_CARD_SUB}</p>
-        </div>
-        """, unsafe_allow_html=True)
-
-        if is_admin(st.session_state.username):
-            bcol1, bcol2, bcol3 = st.columns(3)
-        else:
-            bcol1, bcol2 = st.columns(2)
-            bcol3 = None
-        with bcol1:
-            if st.button(START_BTN, key="start_btn"):
-                st.session_state.started = True
-                st.rerun()
-        with bcol2:
-            if st.button(HISTORY_BTN, key="history_btn_welcome"):
-                st.session_state.view = "history"
-                st.rerun()
-        if bcol3 is not None:
-            with bcol3:
-                if st.button(ADMIN_BTN, key="admin_btn_welcome"):
-                    st.session_state.view = "admin"
-                    st.rerun()
-
-    st.markdown(f"""
-    <div class="footer" style="margin-top:48px;">
-        {FOOTER}
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.stop()
-
-# ==============================
-# STEP 2b — HISTORY PAGE
-# ==============================
-if st.session_state.view == "history":
-
-    top_l, top_r = st.columns([6, 1])
-    with top_r:
-        if st.button(LOGOUT, key="logout_btn_history"):
-            do_logout()
-            st.rerun()
-
-    if st.button(BACK_TO_HOME, key="back_home_from_history"):
-        st.session_state.view = "welcome"
-        st.rerun()
-
-    st.markdown(f"""
-    <div class="hero">
-    <div class="blob blob-2"></div>
-    <h1>{HISTORY_TITLE}</h1>
-    <p>{HISTORY_SUB}</p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    hist_df = get_history(st.session_state.username, limit=15)
-
-    if hist_df.empty:
-        st.info(NO_HISTORY)
-    elif len(hist_df) == 1:
-        st.info("You have 1 saved check-up so far. Complete at least one more to see trend graphs.")
-        st.markdown(f'<p class="section-label">{HISTORY_TABLE_TITLE}</p>', unsafe_allow_html=True)
-        table_df = hist_df[HIST_TABLE_COLS].copy()
-        table_df['created_at'] = pd.to_datetime(table_df['created_at']).dt.strftime('%d %b %Y, %I:%M %p')
-        table_df = table_df.drop(columns=["probability"])
-        col_rename = {"created_at": COL_DATE, "risk_level": COL_RISK}
-        for raw_col, fl_key in RAW_COL_TO_FL_KEY.items():
-            col_rename[raw_col] = fl(fl_key)
-        table_df = table_df.rename(columns=col_rename)
-        st.dataframe(table_df, use_container_width=True, hide_index=True)
-    else:
-        render_vitals_charts(hist_df, st.session_state.theme)
-
-        st.markdown("<br>", unsafe_allow_html=True)
-        st.markdown(f'<p class="section-label">{HISTORY_TABLE_TITLE}</p>', unsafe_allow_html=True)
-
-        table_df = hist_df[HIST_TABLE_COLS].copy()
-        table_df['created_at'] = pd.to_datetime(table_df['created_at']).dt.strftime('%d %b %Y, %I:%M %p')
-        table_df = table_df.drop(columns=["probability"])
-
-        col_rename = {"created_at": COL_DATE, "risk_level": COL_RISK}
-        for raw_col, fl_key in RAW_COL_TO_FL_KEY.items():
-            col_rename[raw_col] = fl(fl_key)
-
-        table_df = table_df.rename(columns=col_rename)
-        table_df = table_df.iloc[::-1].reset_index(drop=True)
-        st.dataframe(table_df, use_container_width=True, hide_index=True)
-
+        st.markdown("<p class='small-muted' style='text-align:center'>Your account and saved check-ups stay in your MaternaCare database.</p>", unsafe_allow_html=True)
     st.markdown(f'<div class="footer">{FOOTER}</div>', unsafe_allow_html=True)
     st.stop()
 
-# ==============================
-# STEP 2c — ADMIN DASHBOARD (owner only)
-# ==============================
-if st.session_state.view == "admin":
+# Sidebar is available on every page after login.
+username = st.session_state.username
+user_name = st.session_state.user_name
+if st.session_state.get("view") in (None, "welcome", "history", "admin"):
+    st.session_state.view = "Dashboard"
 
-    if not is_admin(st.session_state.username):
-        st.session_state.view = "welcome"
+NAV_ITEMS = [
+    "Dashboard", "Health Check-up", "Health History", "Yoga & Exercise",
+    "Nutrition & Diet", "Breathing & Relaxation", "Pregnancy Journey",
+    "Appointment Calendar", "Reminders", "Pregnancy Education", "Safety Guide", "My Profile"
+]
+with st.sidebar:
+    st.markdown("# 🌸 MaternaCare")
+    st.caption("Your pregnancy wellness space")
+    st.markdown(f"**Welcome, {user_name.split()[0]}!**")
+    st.markdown("---")
+    nav_groups = [
+        ("HOME", ["Dashboard"]),
+        ("HEALTH MANAGEMENT", ["Health Check-up", "Health History"]),
+        ("PREGNANCY WELLNESS", ["Yoga & Exercise", "Nutrition & Diet", "Breathing & Relaxation"]),
+        ("MY PREGNANCY", ["Pregnancy Journey", "Appointment Calendar", "Reminders"]),
+        ("LEARN & SUPPORT", ["Pregnancy Education", "Safety Guide"]),
+        ("ACCOUNT", ["My Profile"])
+    ]
+    if is_admin(username):
+        nav_groups.append(("ADMINISTRATION", ["Admin Dashboard"]))
+    for group, items in nav_groups:
+        st.caption(group)
+        for item in items:
+            label = ("●  " if st.session_state.view == item else "　") + item
+            if st.button(label, key="nav_" + item, use_container_width=True, type="primary" if st.session_state.view == item else "secondary"):
+                st.session_state.view = item
+                st.session_state.started = (item == "Health Check-up")
+                st.rerun()
+    st.markdown("---")
+    if st.button("☼  Switch light / dark mode", use_container_width=True):
+        st.session_state.theme = "dark" if st.session_state.theme == "light" else "light"
+        st.rerun()
+    if st.button("Log out", use_container_width=True):
+        do_logout()
         st.rerun()
 
-    top_l, top_r = st.columns([6, 1])
-    with top_r:
-        if st.button(LOGOUT, key="logout_btn_admin"):
-            do_logout()
+view = st.session_state.view
+
+# Consistent navigation: every secondary section has a clear route home.
+if view not in ("Dashboard", "Health Check-up"):
+    back_col, title_col = st.columns([1.15, 5])
+    with back_col:
+        if st.button("← Back to dashboard", key="back_to_dashboard", use_container_width=True):
+            st.session_state.view = "Dashboard"
             st.rerun()
+    with title_col:
+        st.markdown("<div class='back-row'><span class='section-kicker'>MATERNACARE · YOUR WELLNESS SPACE</span></div>", unsafe_allow_html=True)
 
-    if st.button(BACK_TO_HOME, key="back_home_from_admin"):
-        st.session_state.view = "welcome"
-        st.rerun()
+# Small local database helpers for the new modules.
+def get_profile_row():
+    conn = get_conn()
+    row = conn.execute("SELECT pregnancy_week,due_date,language FROM pregnancy_profiles WHERE username=?", (username,)).fetchone()
+    conn.close()
+    return row or (None, None, "English")
 
-    st.markdown(f"""
-    <div class="hero">
-    <div class="blob blob-2"></div>
-    <h1>{ADMIN_TITLE}</h1>
-    <p>{ADMIN_SUB}</p>
-    </div>
-    """, unsafe_allow_html=True)
+def save_profile_row(week, due_date, language):
+    conn = get_conn()
+    conn.execute("""INSERT INTO pregnancy_profiles(username,pregnancy_week,due_date,language)
+        VALUES(?,?,?,?) ON CONFLICT(username) DO UPDATE SET pregnancy_week=excluded.pregnancy_week,
+        due_date=excluded.due_date,language=excluded.language""", (username, week, str(due_date) if due_date else None, language))
+    conn.commit(); conn.close()
 
-    users_df = get_all_users()
-    all_preds_df = get_all_predictions()
-    checkup_counts = get_checkup_counts()
+def list_events(table, date_column):
+    conn = get_conn()
+    df = pd.read_sql_query(f"SELECT * FROM {table} WHERE username=? ORDER BY {date_column}", conn, params=(username,))
+    conn.close(); return df
 
-    a1, a2, a3 = st.columns(3)
-    with a1:
-        st.markdown(f'<div class="stat-card"><div class="num">{len(users_df)}</div><div class="lbl">Total Users</div></div>', unsafe_allow_html=True)
-    with a2:
-        st.markdown(f'<div class="stat-card"><div class="num">{len(all_preds_df)}</div><div class="lbl">Total Check-ups</div></div>', unsafe_allow_html=True)
-    with a3:
-        high_count = int((all_preds_df["risk_level"] == "HIGH").sum()) if not all_preds_df.empty else 0
-        st.markdown(f'<div class="stat-card"><div class="num">{high_count}</div><div class="lbl">High Risk Check-ups</div></div>', unsafe_allow_html=True)
-
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown(f'<p class="section-label">{ADMIN_USERS_TITLE}</p>', unsafe_allow_html=True)
-
-    if users_df.empty:
-        st.info(ADMIN_NO_USERS)
+def save_event(table, values):
+    conn = get_conn()
+    if table == "appointments":
+        conn.execute("INSERT INTO appointments(username,title,appointment_date,appointment_time,notes) VALUES(?,?,?,?,?)", (username, *values))
     else:
-        users_display = users_df.copy()
-        users_display["created_at"] = pd.to_datetime(users_display["created_at"]).dt.strftime('%d %b %Y, %I:%M %p')
-        users_display["checkup_count"] = users_display["username"].map(checkup_counts).fillna(0).astype(int)
-        users_display = users_display.rename(columns={
-            "username": COL_USERNAME,
-            "full_name": COL_FULL_NAME,
-            "created_at": COL_JOINED,
-            "checkup_count": COL_CHECKUPS,
-        })
-        st.dataframe(users_display, use_container_width=True, hide_index=True)
+        conn.execute("INSERT INTO reminders(username,title,reminder_date,reminder_time,notes) VALUES(?,?,?,?,?)", (username, *values))
+    conn.commit(); conn.close()
 
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown(f'<p class="section-label">{ADMIN_ALL_CHECKUPS_TITLE}</p>', unsafe_allow_html=True)
+def log_wellness(activity):
+    conn = get_conn()
+    conn.execute("INSERT INTO wellness_logs(username,activity,activity_date) VALUES(?,?,?)", (username, activity, str(datetime.date.today())))
+    conn.commit(); conn.close()
 
-    if all_preds_df.empty:
-        st.info(ADMIN_NO_CHECKUPS)
+
+def delete_event(table, event_id):
+    if table not in ("appointments", "reminders"):
+        return
+    conn = get_conn()
+    conn.execute(f"DELETE FROM {table} WHERE id=? AND username=?", (int(event_id), username))
+    conn.commit()
+    conn.close()
+
+
+def render_month_calendar(events_df, date_column, selected_month):
+    """Render a compact month view with clear markers on days containing events."""
+    year, month = selected_month.year, selected_month.month
+    event_days = set()
+    if not events_df.empty:
+        for value in events_df[date_column].dropna():
+            try:
+                d = datetime.date.fromisoformat(str(value)[:10])
+                if d.year == year and d.month == month:
+                    event_days.add(d.day)
+            except ValueError:
+                pass
+    cells = []
+    for day_name in ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]:
+        cells.append(f"<div class='calendar-head'>{day_name}</div>")
+    for week_days in calendar.monthcalendar(year, month):
+        for day in week_days:
+            if not day:
+                cells.append("<div class='calendar-day' style='background:transparent'></div>")
+                continue
+            classes = ["calendar-day"]
+            today = datetime.date.today()
+            if day == today.day and month == today.month and year == today.year:
+                classes.append("today")
+            if day in event_days:
+                classes.append("has-event")
+            marker = " •" if day in event_days else ""
+            cells.append(f"<div class='{' '.join(classes)}'>{day}{marker}</div>")
+    html = ("<div class='calendar-wrap'><div class='calendar-grid'>" + "".join(cells) +
+            "</div><p style='color:#829487;font-size:.76rem;margin:12px 0 0'>Rose dot = a scheduled appointment · Green outline = today</p></div>")
+    st.markdown(html, unsafe_allow_html=True)
+
+# ---------------------------- Dashboard ----------------------------
+if view == "Dashboard":
+    hist = get_history(username, limit=100)
+    appts = list_events("appointments", "appointment_date")
+    future_appts = appts[appts["appointment_date"] >= str(datetime.date.today())] if not appts.empty else appts
+    profile_week, profile_due, profile_language = get_profile_row()
+    st.markdown(f"""<div class="hero"><div class="hero-badge">YOUR PREGNANCY · YOUR WELLNESS</div>
+    <h1>Welcome, {user_name.split()[0]} 🌷</h1><p>A calm space to check in with your health, build gentle routines and stay organised.</p></div>""", unsafe_allow_html=True)
+    m1,m2,m3,m4 = st.columns(4)
+    for col, value, label in [(m1, str(profile_week) if profile_week else "Add week", "Pregnancy week"), (m2, str(len(hist)), "Saved check-ups"), (m3, str(len(future_appts)), "Upcoming appointments"), (m4, str(len(list_events("reminders", "reminder_date"))), "Saved reminders")]:
+        with col:
+            st.markdown(f'<div class="stat-card"><div class="num">{value}</div><div class="lbl">{label}</div></div>', unsafe_allow_html=True)
+    st.markdown("### Your care at a glance")
+    cards = [
+        ("🩺", "Health Check-up", "Enter your vitals and view your screening result."),
+        ("🧘", "Yoga & Exercise", "Explore gentle movement and relaxation ideas."),
+        ("🥗", "Nutrition & Diet", "Learn about balanced food groups and food safety."),
+        ("🗓️", "Appointment Calendar", "Keep antenatal visits and questions organised."),
+        ("📚", "Pregnancy Education", "Explore pregnancy learning guides and milestones."),
+        ("🔔", "Reminders", "Create personal reminders for important tasks.")
+    ]
+    for i in range(0, len(cards), 3):
+        cols = st.columns(3)
+        for col, (icon, title, desc) in zip(cols, cards[i:i+3]):
+            with col:
+                st.markdown(f'<div class="wellness-card"><div class="wellness-icon">{icon}</div><h3>{title}</h3><p>{desc}</p></div>', unsafe_allow_html=True)
+                if st.button("Explore →", key="dash_"+title, use_container_width=True):
+                    st.session_state.view = title; st.session_state.started = (title == "Health Check-up"); st.rerun()
+    st.info("Small, consistent steps matter. Follow the care plan agreed with your own healthcare professional.")
+    if not future_appts.empty:
+        next_appt = future_appts.iloc[0]
+        st.markdown(f"**Next appointment:** {next_appt['title']} · {next_appt['appointment_date']} at {next_appt['appointment_time']}")
+
+# ---------------------------- Health history ----------------------------
+elif view == "Health History":
+    st.markdown(f'<div class="hero"><h1>{HISTORY_TITLE}</h1><p>{HISTORY_SUB}</p></div>', unsafe_allow_html=True)
+    hist_df = get_history(username, limit=100)
+    if hist_df.empty:
+        st.info(NO_HISTORY)
     else:
-        user_options = [ADMIN_ALL_OPTION] + sorted(all_preds_df["username"].unique().tolist())
-        selected_user = st.selectbox(ADMIN_SELECT_USER, options=user_options, key="admin_user_filter")
+        render_vitals_charts(hist_df, st.session_state.theme)
+        table_df = hist_df[HIST_TABLE_COLS].copy()
+        table_df["created_at"] = pd.to_datetime(table_df["created_at"]).dt.strftime('%d %b %Y, %I:%M %p')
+        table_df = table_df.drop(columns=["probability"])
+        col_rename = {"created_at": COL_DATE, "risk_level": COL_RISK}
+        for raw_col, fl_key in RAW_COL_TO_FL_KEY.items(): col_rename[raw_col] = fl(fl_key)
+        st.dataframe(table_df.rename(columns=col_rename).iloc[::-1].reset_index(drop=True), use_container_width=True, hide_index=True)
+        st.download_button("Download health history CSV", hist_df.to_csv(index=False).encode("utf-8"), "maternacare_history.csv", "text/csv")
 
-        filtered_df = all_preds_df if selected_user == ADMIN_ALL_OPTION else all_preds_df[all_preds_df["username"] == selected_user]
+# ---------------------------- Yoga ----------------------------
+elif view == "Yoga & Exercise":
+    st.markdown("<div class='hero'><div class='hero-badge'>PREGNANCY WELLNESS</div><h1>Yoga & Gentle Movement 🧘</h1><p>Explore gentle movement ideas and discuss an appropriate activity plan with your antenatal care provider.</p></div>", unsafe_allow_html=True)
+    st.warning("Only try pregnancy exercise after your clinician confirms it is suitable for you. Stop and seek medical advice if you experience pain, dizziness, bleeding, fluid leakage, chest pain, unusual breathlessness or contractions.")
+    st.selectbox("Explore by stage", ["All stages", "First trimester", "Second trimester", "Third trimester"], key="yoga_trimester")
+    yoga = [
+        ("Butterfly sitting", "🦋", "Gentle seated hip movement", "Sit comfortably with the soles of your feet together only if comfortable. Keep your back supported; do not force the knees down."),
+        ("Cat–Cow mobility", "🐈", "Gentle spine movement", "On hands and knees with support, slowly move between a comfortable neutral back and a gentle rounded position. Keep the movement small."),
+        ("Seated side stretch", "🌿", "Gentle side-body mobility", "Sit tall on a stable chair. Raise one arm only as comfortable and lean slightly to the opposite side. Do not stretch deeply."),
+        ("Neck and shoulder rolls", "🧘", "Upper-body relaxation", "Sit upright and slowly roll shoulders. Gently turn the head side to side without forcing the range."),
+        ("Ankle circles", "🦶", "Gentle ankle movement", "Sit with feet supported and make slow circles with each ankle."),
+        ("Supported standing posture", "🌸", "Posture awareness", "Stand near a stable chair or wall, feet comfortably apart. Avoid balance challenges."),
+        ("Relaxed side-lying rest", "☁️", "Comfortable rest position", "Lie on your side with pillows supporting your head, belly and knees as needed.")
+    ]
+    for title, icon, purpose, steps in yoga:
+        with st.expander(f"{icon}  {title} — {purpose}"):
+            st.write(steps)
+            st.caption("Keep the movement comfortable and gentle. Avoid pain, strain, breath-holding and positions your clinician has advised against.")
+            if st.button("Mark as explored", key="yoga_done_"+title):
+                log_wellness(title); st.success("Added to your wellness activity history.")
+    conn = get_conn(); logs = pd.read_sql_query("SELECT activity,activity_date FROM wellness_logs WHERE username=? ORDER BY id DESC LIMIT 15", conn, params=(username,)); conn.close()
+    if not logs.empty: st.dataframe(logs, hide_index=True, use_container_width=True)
 
-        table_df = format_predictions_table(filtered_df)
-        st.dataframe(table_df, use_container_width=True, hide_index=True)
+# ---------------------------- Nutrition ----------------------------
+elif view == "Nutrition & Diet":
+    st.markdown("<div class='hero'><div class='hero-badge'>PREGNANCY WELLNESS</div><h1>Nutrition & Food Guide 🥗</h1><p>Explore balanced food groups, hydration and food-safety basics for pregnancy.</p></div>", unsafe_allow_html=True)
+    st.info("General education only, not an individualized diet plan. Follow your clinician's advice, especially if you have diabetes, anaemia, allergies or other dietary needs.")
+    foods = [
+        ("🥬 Iron sources", "Lentils, beans, chickpeas, leafy greens and well-cooked meat if included in your diet.", "Pair plant-based iron sources with vitamin-C-rich foods such as citrus, guava or tomatoes."),
+        ("🥛 Calcium sources", "Pasteurized milk, curd, paneer, fortified alternatives and calcium-set tofu.", "Choose pasteurized dairy and discuss supplement needs with your clinician."),
+        ("🥚 Protein sources", "Well-cooked eggs, lentils, beans, peas, nuts, seeds and thoroughly cooked fish or meat.", "Include varied protein sources as part of balanced meals."),
+        ("🍊 Fruits & vegetables", "A variety of seasonal fruits and vegetables, washed thoroughly under safe running water.", "Wash produce well and avoid unpasteurized juices."),
+        ("🌾 Whole grains", "Oats, whole-wheat roti, brown rice, millets and other whole grains.", "Choose a variety of fibre-rich grains as tolerated.")
+    ]
+    for title, desc, tip in foods:
+        with st.expander(title): st.write(desc); st.caption("Helpful note: "+tip)
+    safe, avoid = st.columns(2)
+    with safe:
+        st.markdown("### Prefer")
+        st.write("• Clean, freshly prepared food\n• Thoroughly cooked eggs, meat and seafood\n• Pasteurized milk and dairy\n• Washed fruits and vegetables\n• Safe drinking water")
+    with avoid:
+        st.markdown("### Food safety")
+        st.write("• Avoid raw or undercooked meat, fish and eggs\n• Avoid unpasteurized milk and dairy\n• Be aware of high-mercury fish\n• Wash produce thoroughly\n• Avoid alcohol during pregnancy")
+    glasses = st.number_input("Glasses of water you have had today", 0, 30, 0)
+    st.caption(f"You have logged {glasses} glass(es). Hydration needs vary; follow your clinician's guidance rather than treating this as a prescribed target.")
 
+# ---------------------------- Breathing ----------------------------
+elif view == "Breathing & Relaxation":
+    st.markdown("<div class='hero'><div class='hero-badge'>PREGNANCY WELLNESS</div><h1>Breathing & Relaxation 🌿</h1><p>Short, gentle pauses can help create a calmer moment in your day.</p></div>", unsafe_allow_html=True)
+    st.warning("Breathe normally and comfortably. Do not hold your breath, force deep breathing or continue if you feel dizzy or breathless.")
+    session = st.radio("Choose a quiet pause", ["2-minute reset", "5-minute relaxation", "Gentle mindfulness"], horizontal=True)
+    if session == "2-minute reset": st.write("Sit comfortably with your back supported. Let your shoulders soften. Breathe naturally without counting or forcing. Notice your feet resting on the floor.")
+    elif session == "5-minute relaxation": st.write("Set a five-minute timer. Sit or lie comfortably, relax your jaw and shoulders, and notice your natural breathing. Return attention gently when your mind wanders.")
+    else: st.write("Notice five things you can see, four things you can feel, three things you can hear, two things you can smell and one thing you appreciate.")
+    if st.button("Mark session completed"): log_wellness(session); st.success("Session added to your activity history.")
+
+# ---------------------------- Pregnancy journey ----------------------------
+elif view == "Pregnancy Journey":
+    st.markdown("<div class='hero'><div class='hero-badge'>MY PREGNANCY</div><h1>Your Pregnancy Journey 🌷</h1><p>Explore general milestones and keep your pregnancy week up to date.</p></div>", unsafe_allow_html=True)
+    week_saved, due_saved, lang_saved = get_profile_row()
+    if not week_saved: st.info("Add your pregnancy week in My Profile to personalise this timeline.")
+    week = int(week_saved or 20)
+    trimester = "First trimester" if week <= 12 else "Second trimester" if week <= 27 else "Third trimester"
+    c1,c2 = st.columns(2)
+    with c1: st.metric("Pregnancy week", f"Week {week}")
+    with c2: st.metric("Trimester", trimester)
+    if week <= 12: st.write("**First trimester · Weeks 1–12** — Early pregnancy development and the start of antenatal care. Discuss supplements, medicines, symptoms and recommended screening with your clinician.")
+    elif week <= 27: st.write("**Second trimester · Weeks 13–27** — Ongoing fetal growth and changing maternal needs. Keep recommended appointments and ask about screening and movement expectations.")
+    else: st.write("**Third trimester · Week 28 onward** — Preparation for birth and continued monitoring. Discuss birth preferences, warning signs, fetal movement guidance and newborn care with your care team.")
+    st.progress(min(week,40)/40, text="Illustrative progress through a 40-week pregnancy; due dates can vary.")
+
+# ---------------------------- Appointments ----------------------------
+elif view == "Appointment Calendar":
+    st.markdown("<div class='hero'><div class='hero-badge'>MY PREGNANCY · STAY ORGANISED</div><h1>Appointments & Calendar 🗓️</h1><p>Plan antenatal visits, scans and important conversations — all in one place.</p></div>", unsafe_allow_html=True)
+    appts = list_events("appointments", "appointment_date")
+
+    left, right = st.columns([1.05, 1.35], gap="large")
+    with left:
+        st.markdown("### ✨ Add a new appointment")
+        st.caption("Fill in the details below and select Add appointment to save it.")
+        with st.form("appointment_form", clear_on_submit=True):
+            title = st.text_input("Appointment name", placeholder="e.g. Routine antenatal check-up")
+            c1, c2 = st.columns(2)
+            with c1:
+                date_value = st.date_input("Date", min_value=datetime.date.today(), value=datetime.date.today())
+            with c2:
+                time_value = st.time_input("Time", value=datetime.time(10, 0), step=datetime.timedelta(minutes=15))
+            notes = st.text_area("Notes / questions for your doctor", placeholder="e.g. Ask about scan results, supplements or symptoms…", height=105)
+            add = st.form_submit_button("＋  Add appointment", use_container_width=True)
+        if add:
+            if title.strip():
+                save_event("appointments", (title.strip(), str(date_value), str(time_value), notes.strip()))
+                st.success("Your appointment has been added to the calendar.")
+                st.rerun()
+            else:
+                st.error("Please enter an appointment name before saving.")
+
+        st.markdown("#### A little preparation goes a long way")
+        st.info("Keep your reports, current medicines list and questions ready before your visit.")
+
+    with right:
+        st.markdown("### 📅 Your month at a glance")
+        month_choice = st.date_input("Choose a month", value=datetime.date.today().replace(day=1), key="appointment_month")
+        month_choice = month_choice.replace(day=1)
+        st.markdown(f"**{month_choice.strftime('%B %Y')}**")
+        render_month_calendar(appts, "appointment_date", month_choice)
+
+    st.markdown("---")
+    st.markdown("### Your appointment list")
+    if appts.empty:
+        st.markdown("<div class='event-card'><b>No appointments yet</b><br><span style='color:#829487'>Your saved visits will appear here after you add one.</span></div>", unsafe_allow_html=True)
+    else:
+        appts = appts.copy()
+        appts["_sort"] = pd.to_datetime(appts["appointment_date"], errors="coerce")
+        appts = appts.sort_values(["_sort", "appointment_time"])
+        upcoming = appts[appts["_sort"].dt.date >= datetime.date.today()]
+        past = appts[appts["_sort"].dt.date < datetime.date.today()]
+        tab_upcoming, tab_past = st.tabs([f"Upcoming ({len(upcoming)})", f"Past ({len(past)})"])
+        for tab, frame in [(tab_upcoming, upcoming), (tab_past, past)]:
+            with tab:
+                if frame.empty:
+                    st.caption("Nothing to show here yet.")
+                for _, event in frame.iterrows():
+                    with st.container(border=True):
+                        ec, dc = st.columns([5, 1])
+                        with ec:
+                            st.markdown(f"**{event['title']}**")
+                            st.markdown(f"<span class='event-date'>📅 {event['appointment_date']} &nbsp; · &nbsp; 🕒 {event['appointment_time']}</span>", unsafe_allow_html=True)
+                            if event["notes"]:
+                                st.caption(event["notes"])
+                        with dc:
+                            if st.button("Remove", key=f"delete_appt_{event['id']}"):
+                                delete_event("appointments", event["id"])
+                                st.success("Appointment removed.")
+                                st.rerun()
+
+# ---------------------------- Reminders ----------------------------
+elif view == "Reminders":
+    st.markdown("<div class='hero'><div class='hero-badge'>MY PREGNANCY · LITTLE THINGS MATTER</div><h1>Your Personal Reminders 🔔</h1><p>Save the little tasks that help you feel prepared, supported and organised.</p></div>", unsafe_allow_html=True)
+    left, right = st.columns([1, 1.25], gap="large")
+    with left:
+        st.markdown("### Create a reminder")
+        with st.form("reminder_form", clear_on_submit=True):
+            title = st.text_input("What would you like to remember?", placeholder="e.g. Take prescribed supplement")
+            c1, c2 = st.columns(2)
+            with c1:
+                date_value = st.date_input("Date", min_value=datetime.date.today(), key="reminder_date")
+            with c2:
+                time_value = st.time_input("Time", value=datetime.time(9, 0), key="reminder_time", step=datetime.timedelta(minutes=15))
+            notes = st.text_area("Extra details (optional)", placeholder="Add a note…", height=100, key="reminder_notes")
+            add = st.form_submit_button("＋  Save reminder", use_container_width=True)
+        if add:
+            if title.strip():
+                save_event("reminders", (title.strip(), str(date_value), str(time_value), notes.strip()))
+                st.success("Reminder saved.")
+                st.rerun()
+            else:
+                st.error("Please enter what you want to remember.")
+    with right:
+        st.markdown("### Your reminders")
+        reminders = list_events("reminders", "reminder_date")
+        if reminders.empty:
+            st.markdown("<div class='event-card'><b>Your reminder space is clear 🌿</b><br><span style='color:#829487'>Add a reminder and it will appear here.</span></div>", unsafe_allow_html=True)
+        else:
+            reminders = reminders.copy()
+            reminders["_sort"] = pd.to_datetime(reminders["reminder_date"], errors="coerce")
+            reminders = reminders.sort_values(["_sort", "reminder_time"])
+            for _, event in reminders.iterrows():
+                with st.container(border=True):
+                    ec, dc = st.columns([5, 1])
+                    with ec:
+                        st.markdown(f"**🔔 {event['title']}**")
+                        st.markdown(f"<span class='event-date'>{event['reminder_date']} &nbsp; · &nbsp; {event['reminder_time']}</span>", unsafe_allow_html=True)
+                        if event["notes"]:
+                            st.caption(event["notes"])
+                    with dc:
+                        if st.button("Remove", key=f"delete_rem_{event['id']}"):
+                            delete_event("reminders", event["id"])
+                            st.success("Reminder removed.")
+                            st.rerun()
+    st.caption("Reminders are stored in your MaternaCare account. Automatic phone notifications, SMS and email alerts are not enabled in this version.")
+
+# ---------------------------- Pregnancy education ----------------------------
+elif view == "Pregnancy Education":
+    st.markdown("<div class='hero'><div class='hero-badge'>LEARN & SUPPORT</div><h1>Pregnancy Education Centre 📚</h1><p>Simple learning resources for each stage of pregnancy.</p></div>", unsafe_allow_html=True)
+    topics = {
+        "Understanding the trimesters":"Pregnancy is commonly described in three trimesters. Each stage brings different developmental milestones and changes. Your clinician can explain which checks are recommended for your stage.",
+        "Common pregnancy changes":"Nausea, tiredness, breast changes and frequent urination can occur. New, severe or worrying symptoms should be discussed with a healthcare professional.",
+        "Antenatal appointments":"Regular antenatal visits help monitor your health and the baby's development. Keep a record of questions, medicines and test results to discuss at appointments.",
+        "Preparing for birth":"Learn about birth settings, support people, transport, documents and what to pack. Discuss your options and birth preferences with your care team.",
+        "Breastfeeding basics":"Breastfeeding is a skill that parents and babies learn together. A trained midwife or lactation professional can help with positioning, latch and feeding concerns.",
+        "Newborn care basics":"Learn about safe sleep, newborn feeding cues, hygiene, routine checks and when to seek urgent medical help. Follow local clinical guidance."
+    }
+    for title, content in topics.items():
+        with st.expander("📖 "+title): st.write(content)
+    st.markdown("### Myth or fact?")
+    myth = st.selectbox("Choose a statement", ["All exercise must stop during pregnancy.", "Every pregnancy has exactly the same symptoms.", "Antenatal visits are useful even when you feel well."])
+    if st.button("Reveal answer"):
+        answers = {
+            "All exercise must stop during pregnancy.":"Myth. Many people can continue suitable activity, but the type and amount should be discussed with their healthcare professional.",
+            "Every pregnancy has exactly the same symptoms.":"Myth. Experiences vary. Symptoms that are severe, new or concerning should be assessed.",
+            "Antenatal visits are useful even when you feel well.":"Fact. Routine visits monitor health and provide opportunities for screening, advice and questions."
+        }
+        st.info(answers[myth])
+
+# ---------------------------- Safety guide ----------------------------
+elif view == "Safety Guide":
+    st.markdown("<div class='hero'><div class='hero-badge'>LEARN & SUPPORT</div><h1>Pregnancy Safety Guide 🛡️</h1><p>Know when symptoms need prompt medical attention.</p></div>", unsafe_allow_html=True)
+    st.error("Seek urgent medical assessment for vaginal bleeding, severe abdominal pain, severe headache or vision changes, chest pain, difficulty breathing, seizures, fluid leakage, or reduced baby movements once you have an established movement pattern. Contact your maternity unit or local emergency service.")
+    st.markdown("### Contact your care team promptly if you notice")
+    st.write("• Fever or feeling seriously unwell\n• Persistent vomiting or inability to keep fluids down\n• New or worsening swelling, especially with headache or visual symptoms\n• Pain, burning or concerns about urination\n• Any symptom that feels unusual or worrying to you")
+    st.info("If you think it may be an emergency, do not wait for an app response. Seek medical care immediately.")
+
+# ---------------------------- Profile ----------------------------
+elif view == "My Profile":
+    st.markdown("<div class='hero'><div class='hero-badge'>ACCOUNT</div><h1>My Pregnancy Profile 🌸</h1><p>Keep your basic pregnancy preferences up to date.</p></div>", unsafe_allow_html=True)
+    week_saved, due_saved, lang_saved = get_profile_row()
+    with st.form("profile_form"):
+        st.text_input("Full name", value=user_name, disabled=True)
+        st.text_input("Username", value=username, disabled=True)
+        week = st.number_input("Pregnancy week (optional)", 1, 42, int(week_saved or 20))
+        default_due = datetime.date.fromisoformat(due_saved) if due_saved else datetime.date.today()+datetime.timedelta(days=140)
+        due = st.date_input("Expected due date (optional)", value=default_due)
+        language = st.selectbox("Preferred language", ["English", "Hindi", "Hinglish"], index=["English","Hindi","Hinglish"].index(lang_saved) if lang_saved in ["English","Hindi","Hinglish"] else 0)
+        save = st.form_submit_button("Save profile →", use_container_width=True)
+    if save:
+        save_profile_row(week, due, language); st.success("Profile updated."); st.rerun()
+    st.caption("Only enter a pregnancy week or due date if you know it. These details organise educational content; they do not determine medical advice.")
+
+# ---------------------------- Admin ----------------------------
+elif view == "Admin Dashboard" and is_admin(username):
+    st.markdown(f'<div class="hero"><h1>{ADMIN_TITLE}</h1><p>{ADMIN_SUB}</p></div>', unsafe_allow_html=True)
+    users_df = get_all_users(); all_preds_df = get_all_predictions(); counts = get_checkup_counts()
+    a,b,c = st.columns(3)
+    with a: st.metric("Registered users", len(users_df))
+    with b: st.metric("Total check-ups", len(all_preds_df))
+    with c: st.metric("High-risk flags", int((all_preds_df["risk_level"]=="HIGH").sum()) if not all_preds_df.empty else 0)
+    if not users_df.empty:
+        users_df["checkup_count"] = users_df["username"].map(counts).fillna(0).astype(int)
+        st.dataframe(users_df, use_container_width=True, hide_index=True)
+    if not all_preds_df.empty: st.dataframe(format_predictions_table(all_preds_df), use_container_width=True, hide_index=True)
+
+# The existing, original ML check-up form continues below unchanged.
+if view != "Health Check-up":
     st.markdown(f'<div class="footer">{FOOTER}</div>', unsafe_allow_html=True)
     st.stop()
 
@@ -1572,6 +2073,7 @@ back_l, back_r, logout_r = st.columns([1, 6, 1])
 with back_l:
     if st.button(BACK, key="back_btn"):
         st.session_state.started = False
+        st.session_state.view = "Dashboard"
         st.rerun()
 with logout_r:
     if st.button(LOGOUT, key="logout_btn_form"):
